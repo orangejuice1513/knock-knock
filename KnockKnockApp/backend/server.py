@@ -36,7 +36,7 @@ from fastapi.middleware.cors import CORSMiddleware
 # ─────────────────────────────────────────────
 # Configuration — edit these for your network
 # ─────────────────────────────────────────────
-MQTT_BROKER_HOST = "192.168.1.100"   # ← Your MQTT broker IP (e.g. Raspberry Pi)
+MQTT_BROKER_HOST = "127.0.0.1"  # ← Your MQTT broker IP 
 MQTT_BROKER_PORT = 1883
 MQTT_USERNAME    = ""                 # Leave empty if no auth
 MQTT_PASSWORD    = ""
@@ -151,7 +151,7 @@ def on_message(client, userdata, msg):
 
 
 def start_mqtt_client():
-    client = mqtt.Client(client_id="cozyhome-server")
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, client_id="cozyhome-server")
     if MQTT_USERNAME:
         client.username_pw_set(MQTT_USERNAME, MQTT_PASSWORD)
     client.on_connect = on_connect
